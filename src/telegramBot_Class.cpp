@@ -2,7 +2,7 @@
 // updated by ...: Loreto Notarantonio
 // Date .........: 12-09-2025 11.49.29
 //
-
+#ifdef  __ln_MAIN_TEST_MODULE__x
 #include <Arduino.h>    // in testa anche per le definizioni dei type
 #include <WiFi.h>
 #include <stdarg.h> // Per i parametri variabili di addFormattedString
@@ -243,3 +243,5 @@ uint16_t TelegramBot_Class::urlEncode(const char* src, char* dest) {
     LOG_DEBUG("urlEncode [len: %ld] - %s", urlEncode_len, dest);
     return urlEncode_len;
 }
+
+#endif

@@ -2,7 +2,7 @@
 // updated by ...: Loreto Notarantonio
 // Date .........: 12-09-2025 08.24.20
 //
-
+#ifdef  __ln_MAIN_TEST_MODULE__x
 #include <Arduino.h>    // in testa anche per le definizioni dei type
 #include <WiFi.h>
 
@@ -67,3 +67,5 @@ void loop() {
 
     delay(60000); // Invia un messaggio ogni minuto
 }
+
+#endif

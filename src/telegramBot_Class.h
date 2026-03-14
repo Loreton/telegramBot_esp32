@@ -3,7 +3,7 @@
 // Date .........: 12-09-2025 08.29.52
 //
 
-
+#ifdef  __ln_MAIN_TEST_MODULE__x
 #pragma once
     // #include <Arduino.h>    // in testa anche per le definizioni dei type
     // #include <HTTPClient.h>
@@ -57,3 +57,6 @@
             // Funzione helper per l'invio HTTP
             bool sendHttpRequest(const char* url);
     };
+
+
+#endif
