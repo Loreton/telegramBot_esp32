@@ -72,7 +72,7 @@ void lnTelegramSendHTTP::addFormattedString(const char* format, ...) {
     // strcat(tg->msg, tempBuffer);
     uint16_t max_size = MAX_TELEGRAM_MESSAGE_SIZE - tg->pos;
     tg->pos += snprintf(tg->msg + tg->pos, max_size, "%s", tempBuffer);
-    lnLOG_DEBUG("pos: %d msg: %s", tg->pos, tg->msg);
+    lnLOG_DEBUG("%s pos: %d msg: %s", tghLogPrefix, tg->pos, tg->msg);
 }
 
 // #######################################################################
@@ -88,7 +88,7 @@ void lnTelegramSendHTTP::startNewMessage(const char* format, ...) {
 
     uint16_t max_size = MAX_TELEGRAM_MESSAGE_SIZE - tg->pos;
     tg->pos += snprintf(tg->msg + tg->pos, max_size, "%s", tempBuffer);
-    lnLOG_DEBUG("pos: %d msg: %s", tg->pos, tg->msg);
+    lnLOG_DEBUG("%s pos: %d msg: %s", tghLogPrefix, tg->pos, tg->msg);
 }
 
 
@@ -100,7 +100,7 @@ void lnTelegramSendHTTP::startNewMessage(const char* format, ...) {
 void lnTelegramSendHTTP::addString(const char* text) {
     uint16_t max_size = MAX_TELEGRAM_MESSAGE_SIZE - tg->pos;
     tg->pos += snprintf(tg->msg + tg->pos, max_size, "%s", text);
-    lnLOG_DEBUG("pos: %d msg: %s", tg->pos, tg->msg);
+    lnLOG_DEBUG("%s pos: %d msg: %s", tghLogPrefix, tg->pos, tg->msg);
 }
 
 
@@ -116,7 +116,7 @@ void lnTelegramSendHTTP::addString(const char* text) {
 // #######################################################################
 bool lnTelegramSendHTTP::sendHTTP(bool isNetworkActive, int64_t chat_id, const char* msg) {
     if (!isNetworkActive) {
-        lnLOG_WARNING("%snetwork not available, msg not sent");
+        lnLOG_WARNING("%s network not available, msg not sent", tghLogPrefix);
         return false;
     }
 
@@ -137,7 +137,7 @@ bool lnTelegramSendHTTP::sendHTTP(bool isNetworkActive, int64_t chat_id, const c
     // --- snprintf() scrive al massimo n-1 caratteri più il terminatore nul (\0) in dest.
     snprintf(tg->fullMsg, sizeof(tg->fullMsg), urlFormat, m_token, chat_id, parseMode, tg->encoded);
 
-    lnLOG_DEBUG("%sSending msg: [%ld]: %s", tghLogPrefix, strlen(tg->fullMsg), tg->fullMsg);
+    lnLOG_DEBUG("%s Sending msg: [%ld]: %s", tghLogPrefix, strlen(tg->fullMsg), tg->fullMsg);
 
     http.begin(tg->fullMsg);
     int httpResponseCode = http.GET();
@@ -161,23 +161,19 @@ bool lnTelegramSendHTTP::sendHTTP(bool isNetworkActive, int64_t chat_id, const c
             break;
 
         case 300 ...399:
-            // lnLOG_INFO("[%d] - Redirect....????", httpResponseCode);
             statusMsg = "Redirect....????";
             fStatus=true;
             break;
 
         case 400 ...499:
-            // lnLOG_ERROR("[%d] - Bad Request! Client Error URL: %s (size: %ld)", httpResponseCode, tg->fullMsg, strlen(tg->fullMsg));
             statusMsg = "Bad Request! Client Error";
             break;
 
         case 500 ...599:
-            // lnLOG_ERROR("[%d] - Bad Request! Server Error URL: %s (size: %ld)", httpResponseCode, tg->fullMsg, strlen(tg->fullMsg));
             statusMsg = "Bad Request! Server Error";
             break;
 
         default:
-            // lnLOG_ERROR("[%d] - Send ERROR! URL: %s (size: %ld)", httpResponseCode, tg->fullMsg, strlen(tg->fullMsg));
             statusMsg = "Send ERROR!";
             break;
     }
